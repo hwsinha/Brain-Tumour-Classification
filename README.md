@@ -19,6 +19,13 @@ The model was designed to classify MRI images into four categories:
 
 ## Model Architecture
 
+### Architecture Diagram
+
+The complete model architecture and classification pipeline are documented here:
+
+[View VGG16 Architecture](docs/architecture.md)
+
+
 This project uses **VGG16**, pretrained on ImageNet, as its feature extraction backbone.
 
 The original implementation includes:
