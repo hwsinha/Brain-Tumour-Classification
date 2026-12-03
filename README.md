@@ -19,13 +19,6 @@ The model was designed to classify MRI images into four categories:
 
 ## Model Architecture
 
-### Architecture Diagram
-
-The complete model architecture and classification pipeline are documented here:
-
-[View VGG16 Architecture](docs/architecture.md)
-
-
 This project uses **VGG16**, pretrained on ImageNet, as its feature extraction backbone.
 
 The original implementation includes:
@@ -61,6 +54,19 @@ The original experiment included:
 - Training and validation accuracy/loss plots
 
 The notebook contains historical evaluation outputs. The original trained weights and dataset are currently unavailable, so the experiment has not been independently reproduced.
+
+
+## Documentation
+
+Explore the detailed project documentation:
+
+| Document | Description |
+|---|---|
+| [Model Architecture](docs/architecture.md) | VGG16 architecture and classification layers |
+| [Project Workflow](docs/workflow.md) | Complete classification pipeline |
+| [Methodology](docs/methodology.md) | Dataset preparation, preprocessing, training and evaluation |
+| [Implementation Notebook](notebooks/dl_classification.ipynb) | Original Google Colab implementation |
+
 
 ## Repository Structure
 
