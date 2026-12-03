@@ -5,28 +5,45 @@
 
 ```mermaid
 flowchart TD
-    A["MRI Image Dataset"]
-    B["Training and Testing Directories"]
-    C["Image Loading and Shuffling"]
-    D["Train / Validation Split<br/>85% / 15%"]
-    E["Image Preprocessing"]
-    F["Brightness and Contrast Augmentation"]
-    G["VGG16 Transfer Learning"]
-    H["Model Training"]
-    I["Early Stopping and Checkpointing"]
-    J["Model Evaluation"]
-    K["Classification Report"]
-    L["Confusion Matrix"]
-    M["ROC Curve and AUC"]
-    N["MRI Classification Demonstration"]
+    %% Styling Definitions
+    classDef data fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1,rx:6,ry:6
+    classDef prep fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20,rx:6,ry:6
+    classDef model fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px,color:#4a148c,rx:6,ry:6
+    classDef eval fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#e65100,rx:6,ry:6
+    classDef app fill:#fce4ec,stroke:#c2185b,stroke-width:2px,color:#880e4f,rx:6,ry:6
 
-    A --> B --> C --> D
-    D --> E --> F --> G
-    G --> H --> I --> J
-    J --> K
-    J --> L
-    J --> M
-    J --> N
+    subgraph Data_Acquisition ["1. Data Acquisition & Partitioning"]
+        direction TB
+        A[("MRI Image Dataset")]:::data --> B["Training & Testing Directories"]:::data
+        B --> C["Image Loading & Shuffling"]:::data
+        C --> D{"Train / Validation Split<br/>(85% / 15%)"}:::data
+    end
+
+    subgraph Preprocessing ["2. Data Preprocessing & Augmentation"]
+        direction TB
+        E["Image Preprocessing<br/>(Resizing & Normalization)"]:::prep --> F["Data Augmentation<br/>(Brightness & Contrast)"]:::prep
+    end
+
+    subgraph Model_Development ["3. Model Architecture & Training"]
+        direction TB
+        G["VGG16 Transfer Learning<br/>(Feature Extraction / Fine-Tuning)"]:::model --> H["Model Training"]:::model
+        H --> I["Callbacks: Early Stopping<br/>& Model Checkpointing"]:::model
+    end
+
+    subgraph Evaluation_Deployment ["4. Evaluation & Deployment"]
+        direction TB
+        J["Model Evaluation<br/>(Test Set Inference)"]:::eval
+        J --> K["Classification Report<br/>(Precision, Recall, F1)"]:::eval
+        J --> L["Confusion Matrix"]:::eval
+        J --> M["ROC Curve & AUC"]:::eval
+        J --> N(["MRI Classification Demo"]):::app
+    end
+
+    %% Cross-Subgraph Connections
+    D --> E
+    F --> G
+    I --> J
+
 ```
 
 ## Workflow Description
